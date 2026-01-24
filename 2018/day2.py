@@ -45,13 +45,14 @@ def main():
     ids = match_char(boxes)
     print(f"matching IDs: \n{ids[0]}\n{ids[1]}")
 
-    # todo: fix below to get matching letters from ids
-    # letters = ids[0]
-    # for letter in ids[0]:
-    #     if letter != ids[1][ids[0].index(letter)]:
-    #         letters = letters.replace(letter, '')
-    #         break
-    # print(f"matching letters:\n{letters}")
+    for i in range(len(ids[0])):
+        chr1 = ids[0][i]
+        chr2 = ids[1][i]
+        if chr1 != chr2:
+            og_id = ids[0]
+            same_letters = og_id[:i] + og_id[i+1:]
+            break
+    print(f"matching letters:\n{same_letters}")
 
 
 if __name__ == '__main__':
