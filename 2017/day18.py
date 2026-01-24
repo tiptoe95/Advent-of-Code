@@ -4,7 +4,7 @@
 #
 
 
-class Duet:
+class Duet_p1:
 
     def __init__(self, code):
         self.registers = dict((x, 0) for x in "abcdefghijklmnopqrstuvwxyz")
@@ -19,6 +19,7 @@ class Duet:
             "jgz": self.cmd_jgz,
         }
         self.last_sound = None
+        self.first_recovery = None
         self.index = 0
         self.step = 0
         self.STOP_ITER = False
@@ -37,16 +38,16 @@ class Duet:
 
     def run_step(self):
         cmd, reg, val = self.code[self.index]
-        print(f"{self.step} command <{cmd}, {reg}, {val}>")
+        print(f"{self.step} command <{self.index}><{cmd}, {reg}, {val}>")
         if val is not None:
             self.cmd_dict[cmd](reg, val)
         else:
             self.cmd_dict[cmd](reg)
-        print(self)
+        #print(self)
         self.index += 1
         self.step += 1
-#        if self.step > 100:
-#            self.STOP_ITER = True
+        if self.step > 10000:
+            self.STOP_ITER = True
 
     def cmd_snd(self, x):
         # Plays a sound with frequency equal to the value of x
@@ -77,9 +78,8 @@ class Duet:
             pass
         else:
             sound = self.last_sound
-            print(sound)
-            if sound != 0:
-                self.STOP_ITER = True
+            if self.first_recovery is None:
+                self.first_recovery = sound
 
 
     def cmd_jgz(self, x, y):
@@ -89,7 +89,7 @@ class Duet:
         if self.get_value(x) < 1:
             pass
         else:
-            self.index += jump
+            self.index += jump - 1
 
     def get_value(self, x):
         # returns the value of x, whether it is an integer or a register
@@ -100,6 +100,10 @@ class Duet:
             return self.registers[x]
         else:
             raise ValueError(f"invalid type {type(x)}")
+
+
+class Duet_p2(Duet_p1):
+    pass
 
 
 def get_input(filepath):
@@ -134,9 +138,13 @@ def parse_input(code):
 def main():
     code = get_input('inputs/input_day18.txt')
     code = parse_input(code)
-    duet = Duet(code)
-    duet.run()
-    pass
+    duet1 = Duet_p1(code)
+    duet1.run()
+    print(f"Part 1: {duet1.first_recovery}")
+    duet2 = Duet_p2(code)
+    duet3 = Duet_p2(code)
+    print(f"Part 2: {}")
+    return
 
 
 def test():
@@ -156,5 +164,5 @@ def test():
 
 
 if __name__ == '__main__':
-    #test()
+    # test()
     main()
