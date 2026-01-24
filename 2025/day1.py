@@ -42,7 +42,7 @@ class Dial:
 
 
 def main():
-    input_file = r'./inputs/day1_input.txt'
+    input_file = r'inputs/day1_input.txt'
     rotations = get_input(input_file)
 
     dial1 = Dial(50, 99)
