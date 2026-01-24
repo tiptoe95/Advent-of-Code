@@ -49,7 +49,7 @@ def part2(lines, manhattan_limit=10000):
     return size_shared_region
 
 
-with open('./inputs/day6input.txt') as file:
+with open('inputs/day6input.txt') as file:
     lines = file.read().splitlines()
 
 print(part1(lines))
