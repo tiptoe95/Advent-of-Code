@@ -13,6 +13,10 @@ def part1():
 	return
 
 
+def get_pattern(barcode):
+	return
+
+
 def get_input(path):
 	with open(path, 'r') as file:
 		data = [x.strip() for x in file.readlines()]
@@ -20,6 +24,10 @@ def get_input(path):
 
 
 def test():
+	for barcode, instructions in EXAMPLES:
+		pattern = get_pattern(barcode)
+		assert len(pattern) == instructions, (
+				f'Part 1 error for "{barcode}"\nexpected {instructions}, got "{pattern}"')
 	return
 
 
